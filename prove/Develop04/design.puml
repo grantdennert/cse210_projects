@@ -1,0 +1,52 @@
+@startuml Design
+
+class Activity {
+    - _name : string
+    - _description : string
+    - _duration : int
+
+    + Activity(name : string, description : string)
+    + SetDuration(duration : int) : void
+    + GetDuration() : int
+    + DisplayStartingMessage() : void
+    + DisplayEndingMessage() : void
+    + ShowSpinner(seconds : int) : void
+    + ShowCountDown(seconds : int) : void
+}
+
+class BreathingActivity {
+    + BreathingActivity()
+    + Run() : void
+}
+
+class ReflectingActivity {
+    - _prompts : List<string>
+    - _questions : List<string>
+
+    + ReflectingActivity()
+    + Run() : void
+    + GetRandomPrompt() : string
+    + GetRandomQuestion() : string
+}
+
+class ListingActivity {
+    - _prompts : List<string>
+    - _items : List<string>
+
+    + ListingActivity()
+    + Run() : void
+    + GetRandomPrompt() : string
+    + GetListFromUser() : void
+}
+
+class Program {
+    + Main() : void
+    + ShowMenu() : void
+}
+
+Activity <|-- BreathingActivity
+Activity <|-- ReflectingActivity
+Activity <|-- ListingActivity
+Program ..> Activity
+
+@enduml
