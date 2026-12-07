@@ -1,0 +1,4 @@
+3500
+Simple|Run a marathon|Complete a marathon|1000|True
+Eternal|Read scriptures|Read scriptures every day|100
+Checklist|Attend the temple|Attend the temple ten times|50|500|3|3
