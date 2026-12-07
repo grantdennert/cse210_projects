@@ -1,3 +1,7 @@
+// I added a level system. It displays the current level along with the points. 
+// For every 1000 points earned, the user levels up and is shown a message.
+
+
 using System;
 
 class Program
