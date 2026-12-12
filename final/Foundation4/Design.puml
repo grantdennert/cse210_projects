@@ -1,0 +1,61 @@
+@startuml
+class Program
+{
+    + Main() : void
+}
+
+class Activity
+{
+    - _date : string
+    - _length : int
+
+    + Activity(date : string, length : int)
+    + GetDistance() : double
+    + GetSpeed() : double
+    + GetPace() : double
+    + GetActivityType() : string
+    + GetSummary() : string
+}
+
+class Running
+{
+    - _distance : double
+
+    + Running(date : string, length : int, distance : double)
+    + GetDistance() : double
+    + GetSpeed() : double
+    + GetPace() : double
+    + GetActivityType() : string
+}
+
+class Cycling
+{
+    - _speed : double
+
+    + Cycling(date : string, length : int, speed : double)
+    + GetDistance() : double
+    + GetSpeed() : double
+    + GetPace() : double
+    + GetActivityType() : string
+}
+
+class Swimming
+{
+    - _laps : int
+
+    + Swimming(date : string, length : int, laps : int)
+    + GetDistance() : double
+    + GetSpeed() : double
+    + GetPace() : double
+    + GetActivityType() : string
+}
+
+Activity <|-- Running
+Activity <|-- Cycling
+Activity <|-- Swimming
+Program ..> Activity
+Program ..> Running
+Program ..> Cycling
+Program ..> Swimming
+
+@enduml

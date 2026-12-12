@@ -1,0 +1,70 @@
+@startuml
+class Program
+{
+    + Main() : void
+}
+
+class Event
+{
+    - _title : string
+    - _description : string
+    - _date : string
+    - _time : string
+    - _address : Address
+
+    + Event(title : string, description : string, date : string, time : string, address : Address)
+    + GetStandardDetails() : string
+    + GetFullDetails() : string
+    + GetShortDescription() : string
+}
+
+class Lecture
+{
+    - _speaker : string
+    - _capacity : int
+
+    + Lecture(title : string, description : string, date : string, time : string, address : Address, speaker : string, capacity : int)
+    + GetFullDetails() : string
+    + GetShortDescription() : string
+}
+
+class Reception
+{
+    - _rsvpEmail : string
+
+    + Reception(title : string, description : string, date : string, time : string, address : Address, rsvpEmail : string)
+    + GetFullDetails() : string
+    + GetShortDescription() : string
+}
+
+class OutdoorGathering
+{
+    - _weather : string
+
+    + OutdoorGathering(title : string, description : string, date : string, time : string, address : Address, weather : string)
+    + GetFullDetails() : string
+    + GetShortDescription() : string
+}
+
+class Address
+{
+    - _streetAddress : string
+    - _city : string
+    - _state : string
+    - _country : string
+
+    + Address(streetAddress : string, city : string, state : string, country : string)
+    + GetAddressString() : string
+}
+
+
+Event <|-- Lecture
+Event <|-- Reception
+Event <|-- OutdoorGathering
+Event *-- Address
+Program ..> Event
+Program ..> Lecture
+Program ..> Reception
+Program ..> OutdoorGathering
+Program ..> Address
+@enduml

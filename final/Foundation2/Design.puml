@@ -1,0 +1,58 @@
+@startuml
+class Program
+{
+    + Main() : void
+}
+
+class Product
+{
+-_name : string
+-_productId : string
+-_price : double
+-_quantity : int
+
++Product(name : string, productId : string, price : double, quantity : int)
++GetTotalCost() : double
+}
+
+class Customer
+{
+-_name : string
+-_address : Address
+
++Customer(name : string, address : Address)
++IsInUSA() : bool
+}
+
+class Address
+{
+-_streetAddress : string
+-_city : string
+-_state : string
+-_country : string
+
++Address(streetAddress : string, city : string, state : string, country : string)
++IsInUSA() : bool
++GetAddressString() : string
+}
+
+class Order
+{
+-_products : List<Product>
+-_customer : Customer
+
++ Order(customer : Customer)
++ AddProduct(product : Product) : void
++ GetTotalCost() : double
++ GetPackingLabel() : string
++ GetShippingLabel() : string
+}
+
+Order *-- Product
+Order *-- Customer
+Customer *-- Address
+Program ..> Order
+Program ..> Product
+Program ..> Customer
+Program ..> Address
+@enduml
